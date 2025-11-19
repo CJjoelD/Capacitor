@@ -1,20 +1,93 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Funciones del Dispositivo</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ubicación</ion-card-title>
+    </ion-card-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+    <ion-card-content>
+      <ion-button expand="block" (click)="obtenerUbicacion()">
+        Obtener Ubicación
+      </ion-button>
+
+      <div *ngIf="latitude !== null && longitude !== null" style="margin-top: 16px;">
+        <p><strong>Latitud:</strong> {{ latitude }}</p>
+        <p><strong>Longitud:</strong> {{ longitude }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Cámara</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-button expand="block" (click)="tomarFoto()">
+        Tomar Foto
+      </ion-button>
+
+      <img
+        *ngIf="foto"
+        [src]="foto"
+        style="width: 100%; margin-top: 16px; border-radius: 8px;"
+      />
+    </ion-card-content>     
+  </ion-card>  
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Información del Dispositivo</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-button expand="block" (click)="obtenerInfoDispositivo()">
+        Obtener Información
+      </ion-button>
+
+ 
+      <div *ngIf="deviceInfo" style="margin-top: 16px;">
+        <p><strong>Modelo:</strong> {{ deviceInfo.model }}</p>
+        <p><strong>Sistema:</strong> {{ deviceInfo.operatingSystem }}</p>
+        <p><strong>Plataforma:</strong> {{ deviceInfo.platform }}</p>
+        <p><strong>Versión:</strong> {{ deviceInfo.osVersion }}</p>
+        <p><strong>Fabricante:</strong> {{ deviceInfo.manufacturer }}</p>
+      </div>
+
+      <div *ngIf="deviceId" style="margin-top: 16px;">
+        <p><strong>ID del dispositivo:</strong> {{ deviceId.uuid }}</p>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Estado de Conexión</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-button expand="block" (click)="verificarEstadoRed()">
+        Ver Estado de Red
+      </ion-button>
+
+      <div *ngIf="networkStatus" style="margin-top: 16px;">
+        <p><strong>Conectado:</strong> {{ networkStatus.connected ? 'Sí' : 'No' }}</p>
+        <p><strong>Tipo de Red:</strong> {{ networkStatus.connectionType }}</p>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
